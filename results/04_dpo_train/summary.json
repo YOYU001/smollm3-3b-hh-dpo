@@ -1,0 +1,26 @@
+{
+  "note": "Condensed from 04_summary.json (full training run, 2026-12-28). The full file with every logged step and the before/after answers is in the private HF dataset yoyu001/smollm3-dpo-results.",
+  "base_model": "HuggingFaceTB/SmolLM3-3B",
+  "dataset": "Anthropic/hh-rlhf",
+  "train_pairs": 3000,
+  "eval_pairs": 150,
+  "beta": 0.1,
+  "learning_rate": 1e-05,
+  "epochs": 1,
+  "effective_batch_size": 16,
+  "max_length": 1024,
+  "lora": {"r": 16, "alpha": 32, "dropout": 0.05},
+  "quantization": "4-bit nf4, double quant, fp16 compute",
+  "seed": 42,
+  "steps": 188,
+  "train_seconds": 5677,
+  "versions": {"trl": "1.18.2", "peft": "0.22.0", "transformers": "5.24.0", "accelerate": "1.16.0", "datasets": "5.2.0", "bitsandbytes": "0.51.0", "torch": "2.11.0+cu130"},
+  "train_answer_length_tokens": {"chosen": 67.3, "rejected": 65.6},
+  "eval_curve": [
+    {"step": 0, "loss": 0.6931, "accuracy": null, "margin": 0.0, "logps_chosen": -181.92, "logps_rejected": -155.81},
+    {"step": 50, "loss": 0.6785, "accuracy": 0.62, "margin": 0.0323, "logps_chosen": -180.61, "logps_rejected": -154.82},
+    {"step": 100, "loss": 0.6678, "accuracy": 0.62, "margin": 0.0586, "logps_chosen": -180.06, "logps_rejected": -154.53},
+    {"step": 150, "loss": 0.6694, "accuracy": 0.5733, "margin": 0.0576, "logps_chosen": -181.04, "logps_rejected": -155.50},
+    {"step": 188, "loss": 0.6701, "accuracy": 0.5867, "margin": 0.0565, "logps_chosen": -181.10, "logps_rejected": -155.55}
+  ]
+}
