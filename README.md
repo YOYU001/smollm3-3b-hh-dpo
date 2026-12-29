@@ -19,7 +19,7 @@ Hugging Face smol-course Unit 2 期末作業：在 Kaggle 免費 T4 上，用 QL
 |---|---|---|---|
 | 04 | [04_smollm3_dpo_train.ipynb](notebooks/04_smollm3_dpo_train.ipynb) | DPO 訓練 | 完成 |
 | 05 | [05_eval_base_vs_dpo.ipynb](notebooks/05_eval_base_vs_dpo.ipynb) | 合併 adapter，用 lighteval 跑 TruthfulQA、HellaSwag、ARC，逐題比較原版和 DPO 版 | 完成 |
-| 05b | [05b_submit_leaderboard.ipynb](notebooks/05b_submit_leaderboard.ipynb) | 公開模型和成績，送出 [smol-course 排行榜](https://huggingface.co/spaces/smol-course/leaderboard) PR（預設只預覽） | 待執行 |
+| 05b | [05b_submit_leaderboard.ipynb](notebooks/05b_submit_leaderboard.ipynb) | 公開模型和成績，送出 [smol-course 排行榜](https://huggingface.co/spaces/smol-course/leaderboard) PR（預設只預覽） | 完成，已送出 [PR #119](https://huggingface.co/spaces/smol-course/leaderboard/discussions/119) |
 
 編號接續 [grid-dispatch-dpo](https://github.com/YOYU001/grid-dispatch-dpo) 的 00 到 03。電網調度模型的同一套測驗放在該專案的 06。
 
@@ -61,11 +61,12 @@ lighteval 0.13.0、zero-shot、純文字提問、fp16，兩個模型設定相同
 | 位置 | 放什麼 |
 |---|---|
 | 這個 GitHub 專案 | 程式碼、報告、圖表 |
-| HF model `yoyu001/smollm3-3b-hh-dpo-qlora-v1` | 訓練好的 adapter |
-| HF model `yoyu001/smollm3-3b-hh-dpo-merged-v1` | 合併後的完整模型（05 正式執行時建立） |
-| HF dataset `yoyu001/smollm3-dpo-results` | 訓練紀錄與評測分數 |
+| HF model `yoyu001/smollm3-3b-hh-dpo-qlora-v1`（私人） | 訓練好的 adapter |
+| HF model [`yoyu001/smollm3-3b-hh-dpo-merged-v1`](https://huggingface.co/yoyu001/smollm3-3b-hh-dpo-merged-v1)（公開） | 合併後的完整模型 |
+| HF dataset [`yoyu001/details_yoyu001__smollm3-3b-hh-dpo-merged-v1`](https://huggingface.co/datasets/yoyu001/details_yoyu001__smollm3-3b-hh-dpo-merged-v1)（公開） | DPO 版的評測分數和逐題作答 |
+| HF dataset `yoyu001/smollm3-dpo-results`（私人） | 訓練紀錄與完整評測紀錄 |
 
-HF repo 由 notebook 在正式執行時自動建立，預設私人。
+HF repo 由 notebook 在正式執行時自動建立。04 和 05 預設私人，05b 才會公開。
 
 ## 在 Kaggle 執行
 
