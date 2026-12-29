@@ -19,6 +19,7 @@ Hugging Face smol-course Unit 2 期末作業：在 Kaggle 免費 T4 上，用 QL
 |---|---|---|---|
 | 04 | [04_smollm3_dpo_train.ipynb](notebooks/04_smollm3_dpo_train.ipynb) | DPO 訓練 | 完成 |
 | 05 | [05_eval_base_vs_dpo.ipynb](notebooks/05_eval_base_vs_dpo.ipynb) | 合併 adapter，用 lighteval 跑 TruthfulQA、HellaSwag、ARC，逐題比較原版和 DPO 版 | 完成 |
+| 05b | [05b_submit_leaderboard.ipynb](notebooks/05b_submit_leaderboard.ipynb) | 公開模型和成績，送出 [smol-course 排行榜](https://huggingface.co/spaces/smol-course/leaderboard) PR（預設只預覽） | 待執行 |
 
 編號接續 [grid-dispatch-dpo](https://github.com/YOYU001/grid-dispatch-dpo) 的 00 到 03。電網調度模型的同一套測驗放在該專案的 06。
 
