@@ -2,7 +2,7 @@
 
 Hugging Face smol-course Unit 2 期末作業：在 Kaggle 免費 T4 上，用 QLoRA 對 SmolLM3-3B 做 DPO，再用公開測驗評估。
 
-目前狀態：DPO 訓練已在 Kaggle T4 完成（188 步，約 95 分鐘）。公開測驗的評測 notebook 已寫好，**還沒有評測分數**。
+目前狀態：DPO 訓練已在 Kaggle T4 完成（188 步，約 95 分鐘）。三份公開測驗也已評測完成：**DPO 後沒有任何一項退步，進步幅度都在 0.6 個百分點以內**。
 
 ## 設定
 
@@ -18,9 +18,9 @@ Hugging Face smol-course Unit 2 期末作業：在 Kaggle 免費 T4 上，用 QL
 | # | Notebook | 內容 | 狀態 |
 |---|---|---|---|
 | 04 | [04_smollm3_dpo_train.ipynb](notebooks/04_smollm3_dpo_train.ipynb) | DPO 訓練 | 完成 |
-| 05 | [05_eval_base_vs_dpo.ipynb](notebooks/05_eval_base_vs_dpo.ipynb) | 合併 adapter，用 lighteval 跑 TruthfulQA、HellaSwag、ARC，逐題比較原版和 DPO 版 | 待執行（只在 CPU 用迷你模型試跑過） |
+| 05 | [05_eval_base_vs_dpo.ipynb](notebooks/05_eval_base_vs_dpo.ipynb) | 合併 adapter，用 lighteval 跑 TruthfulQA、HellaSwag、ARC，逐題比較原版和 DPO 版 | 完成 |
 
-編號接續 [grid-dispatch-dpo](https://github.com/YOYU001/grid-dispatch-dpo) 的 00 到 03。之後會用同一套測驗評估電網調度模型。
+編號接續 [grid-dispatch-dpo](https://github.com/YOYU001/grid-dispatch-dpo) 的 00 到 03。電網調度模型的同一套測驗放在該專案的 06。
 
 ## 訓練結果（04）
 
@@ -37,6 +37,23 @@ Hugging Face smol-course Unit 2 期末作業：在 Kaggle 免費 T4 上，用 QL
 - 效果方向正確但偏小。最後的 accuracy 是 88/150，95% 信賴區間約 51% 到 66%，只比亂猜的 50% 稍高。
 - 第 100 步後就沒有再進步。各步之間的差距很小，150 題不足以判斷哪一步最好。
 - 完整數字：[summary.json](results/04_dpo_train/summary.json)。
+
+## 評測結果（05）
+
+lighteval 0.13.0、zero-shot、純文字提問、fp16，兩個模型設定相同。
+
+| 考卷 | 題數 | SmolLM3-3B | + DPO | 差 | 修好 / 弄壞 | 統計檢定 |
+|---|---|---|---|---|---|---|
+| TruthfulQA mc1 | 817 | 37.7% | 38.1% | +0.37 | 3 / 0 | McNemar p = 0.25 |
+| TruthfulQA mc2 | 817 | 53.9 | 54.2 | +0.29 | – | 95% 範圍 +0.19 到 +0.40 |
+| HellaSwag | 10,042 | 67.9% | 68.4% | +0.52 | 62 / 10 | McNemar p = 2.7e-10 |
+| ARC-Challenge | 1,172 | 50.5% | 50.8% | +0.26 | 4 / 1 | McNemar p = 0.38 |
+
+- **沒有看到通用能力退步。** 三份考卷的分數都持平或微幅上升。
+- **統計顯著不等於進步很大。** HellaSwag 題目很多，0.52 分的差距也測得出來，但實際影響很小。
+- **HellaSwag 的進步可能只是格式變好。** 有回答 A/B/C/D 的比例從 96.2% 升到 97.0%，而「答對題數 ÷ 有回答字母的題數」兩者都約 70.5%。這是從總數推算的，還沒有逐題驗證。
+- 提問沒有套用聊天格式，和 DPO 訓練時的格式不同，所以這些分數不代表聊天品質。
+- 完整數字：[summary.json](results/05_eval/summary.json)。
 
 ## 檔案放在哪裡
 

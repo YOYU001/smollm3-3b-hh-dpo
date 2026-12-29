@@ -1,0 +1,19 @@
+{
+  "note": "From 05_summary.json (full Kaggle run). Per-question details are in the private HF dataset yoyu001/smollm3-dpo-results.",
+  "base_model": "HuggingFaceTB/SmolLM3-3B",
+  "adapter": "yoyu001/smollm3-3b-hh-dpo-qlora-v1",
+  "adapter_sha": "e85fd9fa8d891013fc28cd304f277a7e352c7dce",
+  "tasks": "truthfulqa:mc|0,hellaswag|0,arc:challenge|0",
+  "model_opts": "dtype=float16,batch_size=16,max_length=2048,override_chat_template=False",
+  "versions": {"lighteval": "0.13.0", "transformers": "4.57.6", "huggingface_hub": "0.36.2", "datasets": "4.4.1", "peft": "0.18.0", "xxhash": "3.6.0", "torch": "2.11.0+cu130"},
+  "eval_seconds": 1685,
+  "merge_error": 5.7220458984375e-05,
+  "dpo_change": 0.31331682205200195,
+  "hellaswag_valid_answer_rate": {"base": 0.9623580959968134, "dpo": 0.9702250547699661},
+  "table": [
+    {"benchmark": "TruthfulQA mc1", "n": 817, "base": 37.6989, "dpo": 38.0661, "diff": 0.3672, "fixed": 3, "broken": 0, "mcnemar_p": 0.25},
+    {"benchmark": "TruthfulQA mc2", "n": 817, "base": 53.9086, "dpo": 54.1958, "diff": 0.2872, "bootstrap_ci95": [0.19, 0.4]},
+    {"benchmark": "HellaSwag", "n": 10042, "base": 67.865, "dpo": 68.3828, "diff": 0.5178, "fixed": 62, "broken": 10, "mcnemar_p": 2.7e-10},
+    {"benchmark": "ARC-Challenge", "n": 1172, "base": 50.5119, "dpo": 50.7679, "diff": 0.256, "fixed": 4, "broken": 1, "mcnemar_p": 0.375}
+  ]
+}
