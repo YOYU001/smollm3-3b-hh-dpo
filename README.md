@@ -18,7 +18,6 @@ Hugging Face smol-course Unit 2 期末作業：在 Kaggle 免費 T4 上，用 QL
 | # | Notebook | 內容 | 狀態 |
 |---|---|---|---|
 | 04 | [04_smollm3_dpo_train.ipynb](notebooks/04_smollm3_dpo_train.ipynb) | DPO 訓練 | 完成 |
-| 04b | [04b_trackio_quick_run.ipynb](notebooks/04b_trackio_quick_run.ipynb) | 04 的縮小版：320 題、20 步，用來快速看 Trackio 訓練圖表，不上傳任何東西 | 可執行 |
 | 05 | [05_eval_base_vs_dpo.ipynb](notebooks/05_eval_base_vs_dpo.ipynb) | 合併 adapter，用 lighteval 跑 TruthfulQA、HellaSwag、ARC，逐題比較原版和 DPO 版 | 完成 |
 | 05b | [05b_submit_leaderboard.ipynb](notebooks/05b_submit_leaderboard.ipynb) | 公開模型和成績，送出 [smol-course 排行榜](https://huggingface.co/spaces/smol-course/leaderboard) PR（預設只預覽） | 完成，已送出 [PR #119](https://huggingface.co/spaces/smol-course/leaderboard/discussions/119) |
 
