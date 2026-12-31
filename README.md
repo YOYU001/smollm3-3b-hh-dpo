@@ -52,7 +52,7 @@ lighteval 0.13.0、zero-shot、純文字提問、fp16，兩個模型設定相同
 
 - **沒有看到通用能力退步。** 三份考卷的分數都持平或微幅上升。
 - **統計顯著不等於進步很大。** HellaSwag 題目很多，0.52 分的差距也測得出來，但實際影響很小。
-- **HellaSwag 的進步可能只是格式變好。** 有回答 A/B/C/D 的比例從 96.2% 升到 97.0%，而「答對題數 ÷ 有回答字母的題數」兩者都約 70.5%。這是從總數推算的，還沒有逐題驗證。
+- **HellaSwag 的進步大多是格式變好，但不全是。** 有回答 A/B/C/D 的比例從 96.2% 升到 97.0%，修好的 62 題裡有 34 題是原版沒有回答字母。只看兩版都有回答字母的 9,664 題，正確率從 70.52% 升到 70.71%（修好 28 題、弄壞 10 題，p = 0.005），所以仍有一小部分是真的選得更好。逐題驗證在 grid-dispatch-dpo 的 [06 notebook](https://github.com/YOYU001/grid-dispatch-dpo/blob/main/notebooks/06_public_benchmarks.ipynb)。
 - 提問沒有套用聊天格式，和 DPO 訓練時的格式不同，所以這些分數不代表聊天品質。
 - 完整數字：[summary.json](results/05_eval/summary.json)。
 
